@@ -1,21 +1,23 @@
 import './App.css'
+import { BrowserRouter , Route, Routes } from 'react-router-dom';
 import { NavBar } from './components/NavBar.jsx'
 import ProductList from './components/ProductList.jsx'
+import ProductDetails from './components/ProductDetails.jsx'
+import Home from './pages/Home.jsx'
 
 function App() {
-
   return (
     <>
-      {/* <div className="main-div align-center justify-center h-screen flex flex-col gap-4">
-          <h1 className="container mx-auto text-center font-bold text-3xl">
-            Hello world!
-          </h1>
-      </div> */}
       <div>
-        <NavBar />
+        <BrowserRouter>
+          <NavBar />
+          <Routes>
+            <Route path='/' element={<Home />} />
+            <Route path='/products' element={<ProductList />} />
+            <Route path='/productsdetails/:id' element={<ProductDetails />} />
+          </Routes>
+        </BrowserRouter>
       </div>
-
-
     </>
   )
 }
